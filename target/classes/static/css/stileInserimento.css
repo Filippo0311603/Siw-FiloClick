@@ -1,0 +1,557 @@
+/*===============================================================================
+   SISTEMA DI DESIGN MODERNO & VARIABILI CSS
+   
+   Questo file gestisce tutti gli stili per i form di inserimento e modifica dati.
+   Implementa un design system coerente con:
+   - Palette colori moderna con gradienti
+   - Tipografia scalabile e responsiva 
+   - Sistema di spaziature modulari
+   - Effetti di transizione fluidi
+   - Pattern di design glassmorphism
+===============================================================================*/
+
+:root {
+    /* PALETTE COLORI MODERNA: Gradienti avanzati per interfaccia contemporanea */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    --warning-gradient: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    --purple-gradient: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+    --pink-gradient: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+    --ocean-gradient: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%);
+    
+    /* COLORI NEUTRI MIGLIORATI: Scala di grigi con sottotoni colorati */
+    --white: #ffffff;
+    --gray-50: #f8faff;   /* Grigio molto chiaro con sottotono blu */
+    --gray-100: #f1f5ff;  /* Grigio chiaro premium */
+    --gray-200: #e2e8f5;  /* Grigio per bordi sottili */
+    --gray-300: #cbd5e8;  /* Grigio per elementi disabilitati */
+    --gray-400: #94a3c0;  /* Grigio per placeholder */
+    --gray-500: #64748b;  /* Grigio per testo secondario */
+    --gray-600: #475569;  /* Grigio per testo normale */
+    --gray-700: #334155;  /* Grigio per testo principale */
+    --gray-800: #1e293b;  /* Grigio scuro per titoli */
+    --gray-900: #0f172a;  /* Nero premium per contrasto massimo */
+    
+    /* SFONDI COLORATI: Gradienti sottili per sezioni speciali */
+    --bg-primary: linear-gradient(135deg, #f8faff 0%, #e0e7ff 100%);
+    --bg-secondary: linear-gradient(135deg, #fef7ff 0%, #f3e8ff 100%);
+    --bg-accent: linear-gradient(135deg, #f0fdff 0%, #e0f2fe 100%);
+    --bg-success: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    --bg-warning: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    
+    /* SISTEMA TIPOGRAFICO: Stack font moderno per ottima leggibilità */
+    --font-primary: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-secondary: 'Poppins', 'Inter', sans-serif; /* Font per titoli e elementi speciali */
+    
+    /* SCALA SPAZIATURE: Sistema modulare per spaziature coerenti */
+    --space-xs: 0.25rem;   /* 4px */
+    --space-sm: 0.5rem;    /* 8px */
+    --space-md: 1rem;      /* 16px */
+    --space-lg: 1.5rem;    /* 24px */
+    --space-xl: 2rem;      /* 32px */
+    --space-2xl: 3rem;     /* 48px */
+    --space-3xl: 4rem;     /* 64px */
+    
+    /* SISTEMA BORDER RADIUS: Valori standardizzati per coerenza visiva */
+    --radius-sm: 0.375rem;  /* 6px - Elementi piccoli */
+    --radius-md: 0.5rem;    /* 8px - Elementi standard */
+    --radius-lg: 0.75rem;   /* 12px - Card e container */
+    --radius-xl: 1rem;      /* 16px - Container importanti */
+    --radius-2xl: 1.5rem;   /* 24px - Container principali */
+    --radius-full: 9999px;  /* Bordi completamente arrotondati */
+    
+    /* SISTEMA OMBRE: Ombre stratificate per profondità visiva */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    
+    /* SISTEMA TRANSIZIONI: Durate e curve standardizzate */
+    --transition-fast: 0.15s ease-out;     /* Micro-interazioni */
+    --transition-normal: 0.3s ease-out;    /* Transizioni standard */
+    --transition-slow: 0.5s ease-out;      /* Animazioni elaborate */
+}
+
+/*===============================================================================
+   STILI BASE MODERNI
+   
+   Reset e configurazioni base per garantire coerenza cross-browser
+   e fondamenta per il design system
+===============================================================================*/
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-primary);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: var(--gray-900);
+    -webkit-font-smoothing: antialiased;  /* Migliora rendering font su macOS */
+    -moz-osx-font-smoothing: grayscale;   /* Migliora rendering font su Firefox macOS */
+    position: relative;
+}
+
+/* SFONDO ANIMATO: Pattern decorativo con animazione sottile */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Pattern SVG procedurale per texture dinamica */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient><radialGradient id="b" cx="50%" cy="50%"><stop offset="0%" stop-color="%2300f2fe" stop-opacity="0.08"/><stop offset="100%" stop-color="%2300f2fe" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="150" r="120" fill="url(%23a)"/><circle cx="850" cy="250" r="180" fill="url(%23b)"/><circle cx="300" cy="800" r="150" fill="url(%23a)"/><circle cx="700" cy="100" r="100" fill="url(%23b)"/></svg>');
+    animation: float 30s ease-in-out infinite;
+    pointer-events: none;  /* Permette interazione con elementi sottostanti */
+    z-index: -1;          /* Mantiene pattern dietro tutti gli elementi */
+}
+
+/* ANIMAZIONE FLOAT: Movimento sottile per pattern di sfondo */
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(180deg); }
+}
+
+/*===============================================================================
+   CONTAINER E LAYOUT
+   
+   Sistemi di layout responsivi per form e contenuto principale
+===============================================================================*/
+
+.container {
+    max-width: 800px;
+    margin: var(--space-3xl) auto;
+    padding: var(--space-3xl);
+    /* EFFETTO GLASSMORPHISM: Trasparenza e sfocatura per design moderno */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-2xl);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: slideInUp 0.8s ease-out;
+}
+
+/* ACCENTO SUPERIORE: Banda colorata per identificazione */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+}
+
+/* ELEMENTO DECORATIVO: Cerchio sfumato per estetica */
+.container::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ANIMAZIONE INGRESSO: Slide-up fluido per migliorare percezione performance */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*===============================================================================
+   TIPOGRAFIA MODERNA
+   
+   Sistema tipografico scalabile con enfasi su leggibilità e gerarchia
+===============================================================================*/
+
+h1 {
+    font-family: var(--font-secondary);
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 2.5rem);  /* Tipografia responsiva */
+    font-weight: 800;
+    /* TESTO GRADIENTE: Effetto moderno per titoli principali */
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-2xl);
+    letter-spacing: -0.025em;  /* Spaziatura stretta per font pesanti */
+}
+
+/*===============================================================================
+   STILI FORM AVANZATI
+   
+   Sistema completo per form moderni con validazione visiva e UX ottimizzata
+===============================================================================*/
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);  /* Spaziatura coerente tra elementi */
+}
+
+/* ETICHETTE: Stile moderno per label dei form */
+label {
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-primary);
+}
+
+/* CAMPI INPUT: Stile unificato per tutti i tipi di input */
+input,
+select,
+textarea {
+    padding: var(--space-lg);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    font-family: var(--font-primary);
+    background: var(--white);
+    color: var(--gray-900);
+    transition: all var(--transition-normal);
+    margin-bottom: var(--space-sm);
+}
+
+/* STATI FOCUS: Feedback visivo per interazione utente */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: transparent;
+    /* EFFETTO GLOW: Ombra colorata per stato focus */
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1), var(--shadow-lg);
+}
+
+/* FILE INPUT SPECIALIZZATO: Stile personalizzato per upload file */
+input[type="file"] {
+    padding: var(--space-md);
+    background: var(--gray-50);
+    border: 2px dashed var(--gray-300);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+/* HOVER STATE FILE INPUT: Feedback visivo per drag & drop */
+input[type="file"]:hover {
+    border-color: var(--gray-400);
+    background: var(--gray-100);
+}
+
+/* TEXTAREA SPECIALIZZATA: Configurazione per aree di testo */
+textarea {
+    resize: vertical;      /* Permette solo ridimensionamento verticale */
+    min-height: 120px;     /* Altezza minima per usabilità */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/*===============================================================================
+   STILI BUTTON AVANZATI
+   
+   Sistema di pulsanti con effetti hover elaborati e feedback tattile
+===============================================================================*/
+
+button {
+    background: var(--success-gradient);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    padding: var(--space-lg) var(--space-xl);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-normal);
+    font-family: var(--font-primary);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+/* EFFETTO RIPPLE: Animazione al click per feedback tattile */
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: all var(--transition-slow);
+    transform: translate(-50%, -50%);
+}
+
+/* HOVER STATE: Elevazione e scala per feedback visivo */
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ATTIVAZIONE RIPPLE: Espansione circolare durante hover */
+button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* BUTTON SECONDARIO: Variante neutra per azioni secondarie */
+.button-secondary {
+    background: var(--gray-500);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    padding: var(--space-lg) var(--space-xl);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-normal);
+    font-family: var(--font-primary);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+/* RIPPLE BUTTON SECONDARIO: Animazione al click per feedback tattile */
+.button-secondary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: all var(--transition-slow);
+    transform: translate(-50%, -50%);
+}
+
+/* HOVER STATE BUTTON SECONDARIO: Colore scuro e ripple effect */
+.button-secondary:hover {
+    background: var(--gray-600);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* ATTIVAZIONE RIPPLE BUTTON SECONDARIO: Espansione circolare durante hover */
+.button-secondary:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* BUTTON GROUP: Layout per gruppi di pulsanti */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    flex-wrap: wrap;  /* Responsive wrapping su mobile */
+}
+
+/*===============================================================================
+   INFO BOX MODERNA
+   
+   Container per informazioni contestuali con design accent
+===============================================================================*/
+
+.info-box {
+    background: var(--bg-accent);
+    padding: var(--space-xl);
+    border-radius: var(--radius-2xl);
+    margin-bottom: var(--space-xl);
+    border: 1px solid rgba(79, 172, 254, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ACCENTO SUPERIORE INFO BOX: Banda identificativa */
+.info-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent-gradient);
+}
+
+/* TIPOGRAFIA INFO BOX: Stili per contenuto informativo */
+.info-box h3 {
+    margin: 0 0 var(--space-sm) 0;
+    color: var(--gray-900);
+    font-family: var(--font-secondary);
+    font-weight: 700;
+}
+
+.info-box p {
+    margin: 0;
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/*===============================================================================
+   CONTATORE CARATTERI
+   
+   Feedback visivo per limiti di lunghezza input
+===============================================================================*/
+
+.char-counter {
+    text-align: right;
+    font-size: 0.875rem;
+    color: var(--gray-500);
+    margin-top: var(--space-xs);
+    font-family: var(--font-primary);
+}
+
+/*===============================================================================
+   ANTEPRIMA IMMAGINI & GALLERIA
+   
+   Sistema per visualizzazione e gestione immagini upload
+===============================================================================*/
+
+/* ANTEPRIMA SINGOLA: Preview per immagine selezionata */
+.image-preview {
+    display: none;
+    max-width: 100%;
+    margin-top: var(--space-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+}
+
+/* HOVER PREVIEW: Leggero zoom per interattività */
+.image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+/* GALLERIA IMMAGINI: Grid per multiple immagini */
+.image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+/* THUMBNAIL GALLERIA: Miniature uniformi con hover effects */
+.image-gallery img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--gray-200);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+/* HOVER THUMBNAIL: Enfasi visiva per selezione */
+.image-gallery img:hover {
+    transform: scale(1.05);
+    border-color: transparent;
+    box-shadow: var(--shadow-lg);
+}
+
+/*===============================================================================
+   STATI DI ERRORE
+   
+   Sistema per visualizzazione errori con styling coerente
+===============================================================================*/
+
+.error {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: var(--space-xs);
+    font-weight: 500;
+    padding: var(--space-sm);
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: var(--radius-md);
+    border-left: 3px solid #ef4444;
+}
+
+/*===============================================================================
+   DESIGN RESPONSIVO
+   
+   Breakpoint e adattamenti per diverse dimensioni schermo
+===============================================================================*/
+
+@media (max-width: 768px) {
+    .container {
+        margin: var(--space-xl) var(--space-md);
+        padding: var(--space-2xl);
+    }
+    
+    .button-group {
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+    
+    input,
+    select,
+    textarea,
+    button {
+        font-size: 0.875rem;
+    }
+    
+    .image-gallery img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: var(--space-xl);
+    }
+    
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    .image-gallery img {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/*===============================================================================
+   CLASSI UTILITY
+   
+   Classi helper per applicazione rapida di stili comuni
+===============================================================================*/
+
+.text-gradient {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+    <!-- Configurazione base della pagina HTML -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifica Commento - FiloClick</title>
+    
+    <!-- Font Awesome per icone moderne utilizzate nel form -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- CSS personalizzati per layout e styling -->
+    <link href="/css/headerFooter.css" rel="stylesheet" type="text/css">
+    <link href="/css/stileIndex.css" rel="stylesheet" type="text/css">
+    <!-- CSS specifico per form di inserimento/modifica -->
+    <link href="/css/stileInserimento.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <!-- NAVBAR PRINCIPALE: Identica a quella delle altre pagine per consistenza -->
+    <div class="navbar" id="navbar">
+        <!-- Link di navigazione principali -->
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/showAllProdotti">Prodotti</a>
+            <!-- Area riservata visibile solo agli admin -->
+            <div th:if="${userDetails != null and userDetails.authorities.?[authority == 'ADMIN'].size() > 0}">
+                <a href="/admin/success">Area Riservata</a>
+            </div>
+        </div>
+
+        <!-- Barra di ricerca integrata -->
+        <div class="search-bar">
+            <form th:action="@{/ricercaHome}" method="POST">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Cerca...">
+                <button type="submit">Cerca</button>
+            </form>
+        </div>
+
+        <!-- Sezione autenticazione utente -->
+        <div th:if="${userDetails}" class="auth-links">
+            <span th:text="${userDetails.username}"></span>
+            <a href="/logout">Logout</a>
+        </div>
+        <div th:unless="${userDetails}" class="auth-links">
+            <a href="/login">Login</a>
+            <a href="/register">Registrazione</a>
+        </div>
+        <!-- Menu hamburger per dispositivi mobili -->
+        <span class="menu-icon" onclick="toggleMenu()">&#9776;</span>
+    </div>
+
+    <!-- CONTENITORE PRINCIPALE DEL FORM DI MODIFICA -->
+    <div class="container">
+        <!-- Titolo della pagina con icona identificativa -->
+        <h1><i class="fas fa-edit"></i> Modifica Commento</h1>
+        
+        <!-- INFORMAZIONI PRODOTTO: Context per l'utente -->
+        <!-- Mostra a quale prodotto appartiene il commento che si sta modificando -->
+        <div th:if="${prodotto != null}" style="background: #f0f8ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #007bff;">
+            <!-- Nome del prodotto per identificazione -->
+            <h3 style="margin: 0; color: #333;">Prodotto: <span th:text="${prodotto.nome}">Nome Prodotto</span></h3>
+            <!-- Messaggio esplicativo dell'azione -->
+            <p style="margin: 5px 0 0 0; color: #666; font-size: 14px;">Stai modificando il tuo commento per questo prodotto</p>
+        </div>
+
+        <!-- FORM DI MODIFICA COMMENTO -->
+        <!-- Action dinamica che costruisce URL con ID prodotto e commento -->
+        <form th:action="@{/prodotto/{pid}/commento/{cid}/modifica(pid=${prodotto != null ? prodotto.id : 0}, cid=${commento != null ? commento.id : 0})}" 
+              method="post" th:object="${commentoDTO}">
+            
+            <!-- CAMPO TEXTAREA PER IL COMMENTO -->
+            <div>
+                <label for="testo">Il tuo commento:</label>
+                <!-- Textarea precompilata con il testo attuale del commento -->
+                <textarea id="testo" name="testo" th:field="*{testo}" rows="5" 
+                         placeholder="Scrivi il tuo commento..." maxlength="500" required
+                         oninput="updateCharCounter()"></textarea>
+                <!-- Contatore caratteri dinamico per feedback utente -->
+                <div id="charCounter" class="char-counter">0 / 500 caratteri</div>
+                <!-- Visualizzazione errori di validazione -->
+                <div th:if="${#fields.hasErrors('testo')}" th:errors="*{testo}">Errore nel commento</div>
+            </div>
+
+            <!-- PULSANTI DI AZIONE -->
+            <div style="display: flex; justify-content: space-between; gap: 10px;">
+                <!-- Pulsante Annulla: torna al prodotto senza salvare -->
+                <button type="button" th:onclick="'window.location.href=\'/prodotto/\' + ' + ${prodotto != null ? prodotto.id : 1}" 
+                        style="background-color: #6c757d;">
+                    <i class="fas fa-arrow-left"></i> Annulla
+                </button>
+                <!-- Pulsante Salva: invia il form con le modifiche -->
+                <button type="submit">
+                    <i class="fas fa-save"></i> Salva Modifiche
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- SCRIPT JAVASCRIPT PER FUNZIONALITÀ INTERATTIVE -->
+    <script>
+        /**
+         * Gestisce il toggle del menu mobile nella navbar
+         */
+        function toggleMenu() {
+            var navbar = document.getElementById('navbar');
+            navbar.classList.toggle('responsive');
+        }
+        
+        /**
+         * Aggiorna il contatore dei caratteri in tempo reale
+         * Fornisce feedback visivo all'utente sulla lunghezza del testo
+         */
+        function updateCharCounter() {
+            const textarea = document.getElementById('testo');
+            const counter = document.getElementById('charCounter');
+            counter.textContent = `${textarea.value.length} / 500 caratteri`;
+        }
+        
+        /**
+         * Inizializza il contatore al caricamento della pagina
+         * Importante per mostrare il conteggio corretto del testo preesistente
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCharCounter();
+        });
+    </script>
+
+    <!-- FOOTER STANDARD DELL'APPLICAZIONE -->
+	<footer class="footer">
+		<div class="footer-content">
+			<div class="footer-section">
+				<h3>FiloClick</h3>
+				<p>Scopri i nostri prodotti esclusivi e trova quello che stai cercando.</p>
+			</div>
+			<div class="footer-section">
+				<h3>Link Utili</h3>
+				<ul>
+					<li><a href="/">Home</a></li>
+					<li><a href="/showAllProdotti">Prodotti</a></li>
+					<li><a href="/login">Login</a></li>
+					<li><a href="/register">Registrazione</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2025 FiloClick. Tutti i diritti riservati.</p>
+		</div>
+	</footer>
+</body>
+</html>

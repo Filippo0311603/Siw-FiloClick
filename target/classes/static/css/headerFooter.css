@@ -1,0 +1,631 @@
+/*===============================================================================
+   SISTEMA DI DESIGN HEADER & FOOTER
+   
+   Questo file gestisce tutti gli stili per:
+   - Header/Navbar responsivo e moderno
+   - Footer con design coerente
+   - Sistema di navigazione mobile
+   - Effetti glassmorphism e gradienti
+   - Animazioni e transizioni fluide
+===============================================================================*/
+
+/*===============================================================================
+   VARIABILI CSS MODERNE
+   
+   Sistema di design tokens per coerenza visiva
+===============================================================================*/
+
+:root {
+    /* PALETTE COLORI AVANZATA: Gradienti professionali per interfaccia moderna */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    --warning-gradient: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    
+    /* COLORI NEUTRI PREMIUM: Scala di grigi con sottotoni */
+    --white: #ffffff;
+    --gray-50: #f8faff;
+    --gray-100: #f1f5ff;
+    --gray-200: #e2e8f5;
+    --gray-300: #cbd5e8;
+    --gray-400: #94a3c0;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+    
+    /* SISTEMA TIPOGRAFICO: Stack font ottimizzato */
+    --font-primary: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-secondary: 'Poppins', 'Inter', sans-serif;
+    
+    /* SCALA SPAZIATURE: Sistema modulare per distanziamento */
+    --space-xs: 0.25rem;   /* 4px */
+    --space-sm: 0.5rem;    /* 8px */
+    --space-md: 1rem;      /* 16px */
+    --space-lg: 1.5rem;    /* 24px */
+    --space-xl: 2rem;      /* 32px */
+    --space-2xl: 3rem;     /* 48px */
+    --space-3xl: 4rem;     /* 64px */
+    
+    /* BORDER RADIUS: Valori armonizzati */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    --radius-full: 9999px;
+    
+    /* OMBRE STRATIFICATE: Per profondità e gerarchia visiva */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    
+    /* TRANSIZIONI: Curve di animazione naturali */
+    --transition-fast: 0.15s ease-out;
+    --transition-normal: 0.3s ease-out;
+    --transition-slow: 0.5s ease-out;
+}
+
+/*===============================================================================
+   NAVBAR ULTRA-MODERNA
+   
+   Barra di navigazione con effetti glassmorphism e design responsivo
+===============================================================================*/
+
+.navbar {
+    /* POSIZIONAMENTO: Sticky per rimanere sempre visibile */
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Priorità massima sopra tutti gli elementi */
+    
+    /* BACKGROUND GLASSMORPHISM: Effetto vetro smerigliato moderno */
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+    backdrop-filter: blur(20px); /* Sfocatura del contenuto sottostante */
+    -webkit-backdrop-filter: blur(20px); /* Supporto Safari */
+    
+    /* BORDI E OMBRE: Definizione visuale premium */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    
+    /* LAYOUT: Flexbox per allineamento perfetto */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) var(--space-xl);
+    
+    /* TRANSIZIONI: Animazioni fluide per interazioni */
+    transition: all var(--transition-normal);
+}
+
+/* ACCENTO SUPERIORE: Barra colorata identificativa */
+.navbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    /* GRADIENTE ARCOBALENO: Multi-colore per brand identity */
+    background: linear-gradient(90deg, #00f2fe 0%, #f093fb 50%, #ffd200 100%);
+}
+
+/*===============================================================================
+   LOGO E BRANDING
+   
+   Styling per elementi di brand e identità visiva
+===============================================================================*/
+
+.navbar .logo {
+    font-family: var(--font-secondary);
+    font-size: 1.75rem;
+    font-weight: 800;
+    /* TESTO GRADIENTE: Effetto premium per il logo */
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.05em; /* Spaziatura stretta per font pesanti */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/*===============================================================================
+   NAVIGAZIONE PRINCIPALE
+   
+   Link di navigazione con effetti hover avanzati
+===============================================================================*/
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    list-style: none; /* Rimuove bullet points */
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    /* STILE BASE: Colore e font per leggibilità */
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    text-decoration: none;
+    
+    /* PADDING E BORDER: Area di click generosa */
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    
+    /* POSITIONING: Per pseudo-elementi */
+    position: relative;
+    
+    /* TRANSIZIONI: Smoothing per tutti gli effetti */
+    transition: all var(--transition-normal);
+}
+
+/* INDICATORE HOVER: Linea sottostante animata */
+.nav-links a::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00f2fe 0%, #f093fb 100%);
+    transition: all var(--transition-normal);
+    transform: translateX(-50%); /* Centraggio perfetto */
+}
+
+/* STATO HOVER: Effetti combinati per feedback visivo */
+.nav-links a:hover {
+    color: #ffffff; /* Bianco puro per contrasto */
+    background: rgba(255, 255, 255, 0.15); /* Background semi-trasparente */
+    transform: translateY(-2px); /* Sollevamento sottile */
+}
+
+/* ATTIVAZIONE INDICATORE: Espansione linea al hover */
+.nav-links a:hover::before {
+    width: 80%; /* Larghezza quasi completa */
+}
+
+/*===============================================================================
+   BARRA DI RICERCA MODERNA
+   
+   Input di ricerca con design glassmorphism e funzionalità avanzate
+===============================================================================*/
+
+.search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-bar form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    
+    /* BACKGROUND GLASSMORPHISM: Effetto vetro per input */
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-full);
+    padding: var(--space-xs);
+    
+    /* OMBRE E TRANSIZIONI: Feedback visivo professionale */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all var(--transition-normal);
+}
+
+/* STATO FOCUS: Enfasi quando attivo */
+.search-bar form:focus-within {
+    border-color: rgba(255, 255, 255, 0.8);
+    /* EFFETTO GLOW: Ombra colorata per focus */
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2), 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* INPUT FIELD: Campo di ricerca principale */
+.search-bar input {
+    flex: 1; /* Occupa spazio disponibile */
+    padding: var(--space-md) var(--space-lg);
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    color: var(--gray-900);
+    min-width: 300px; /* Larghezza minima per usabilità */
+    outline: none; /* Rimuove outline browser default */
+    font-family: var(--font-primary);
+}
+
+/* PLACEHOLDER: Stile per testo suggerimento */
+.search-bar input::placeholder {
+    color: var(--gray-400);
+    font-weight: 400;
+}
+
+/* PULSANTE RICERCA: Button con gradiente e effetti */
+.search-bar button {
+    padding: var(--space-md);
+    background: var(--primary-gradient);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    
+    /* DIMENSIONI: Quadrato perfetto per icona */
+    width: 48px;
+    height: 48px;
+    
+    /* LAYOUT: Centraggio contenuto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* TRANSIZIONI: Animazioni smooth */
+    transition: all var(--transition-normal);
+}
+
+/* HOVER PULSANTE: Scaling e ombra per feedback */
+.search-bar button:hover {
+    transform: scale(1.05); /* Ingrandimento leggero */
+    box-shadow: var(--shadow-lg);
+}
+
+/*===============================================================================
+   LINKS DI AUTENTICAZIONE
+   
+   Sezione login/logout con stili coerenti
+===============================================================================*/
+
+.auth-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.auth-links a {
+    /* STILE BASE: Consistente con nav-links */
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    text-decoration: none;
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+}
+
+/* HOVER STANDARD: Effetto base per link auth */
+.auth-links a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* CTA BUTTON SPECIALE: Pulsante call-to-action premium */
+.auth-links .cta-button {
+    /* BACKGROUND INVERTITO: Bianco su gradiente */
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+    color: #667eea; /* Colore primario per contrasto */
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    
+    /* OMBRE PROFONDE: Maggiore enfasi visiva */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    
+    /* POSITIONING: Per effetto shimmer */
+    position: relative;
+    overflow: hidden;
+}
+
+/* EFFETTO SHIMMER: Luce che attraversa il pulsante */
+.auth-links .cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%; /* Inizio fuori vista */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+    transition: left var(--transition-slow);
+}
+
+/* HOVER CTA: Effetti combinati premium */
+.auth-links .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    color: #4f46e5; /* Colore più scuro per contrasto */
+}
+
+/* ATTIVAZIONE SHIMMER: Movimento luce al hover */
+.auth-links .cta-button:hover::before {
+    left: 100%; /* Movimento attraverso pulsante */
+}
+
+/*===============================================================================
+   MENU MOBILE
+   
+   Icona hamburger e gestione responsiva
+===============================================================================*/
+
+.menu-icon {
+    /* NASCOSTO DI DEFAULT: Visibile solo su mobile */
+    display: none;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+}
+
+/* HOVER MENU ICON: Feedback visivo per touch */
+.menu-icon:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+/*===============================================================================
+   FOOTER MODERNO
+   
+   Footer con design coerente e informazioni strutturate
+===============================================================================*/
+
+.footer {
+    /* BACKGROUND GRADIENTE: Coordina con navbar */
+    background: linear-gradient(135deg, var(--gray-900) 0%, #1e293b 50%, #334155 100%);
+    color: var(--white);
+    
+    /* SPACING: Padding generoso per contenuto */
+    padding: var(--space-3xl) var(--space-xl);
+    
+    /* POSITIONING: Relative per pseudo-elementi */
+    position: relative;
+    overflow: hidden;
+}
+
+/* ACCENTO SUPERIORE FOOTER: Barra colorata coordinata */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+}
+
+/* PATTERN DECORATIVO: Texture sottile di sfondo */
+.footer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* SVG PATTERN: Cerchi decorativi con opacità bassa */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="footerPattern" patternUnits="userSpaceOnUse" width="50" height="50"><circle cx="25" cy="25" r="1" fill="%23667eea" opacity="0.1"/><circle cx="10" cy="10" r="0.5" fill="%23764ba2" opacity="0.08"/></pattern></defs><rect width="100" height="100" fill="url(%23footerPattern)"/></svg>');
+    pointer-events: none; /* Non interferisce con interazioni */
+}
+
+/*===============================================================================
+   CONTENUTO FOOTER
+   
+   Layout e stili per sezioni informative
+===============================================================================*/
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-2xl);
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative; /* Sopra il pattern decorativo */
+    z-index: 2;
+}
+
+.footer-section h3 {
+    font-family: var(--font-secondary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--space-lg);
+    /* GRADIENTE TITOLO: Enfasi visiva */
+    background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-section p {
+    color: var(--gray-300);
+    line-height: 1.6;
+    margin-bottom: var(--space-md);
+}
+
+/* LISTA LINK FOOTER: Navigazione secondaria */
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: var(--space-sm);
+}
+
+.footer-section ul li a {
+    color: var(--gray-300);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all var(--transition-normal);
+    position: relative;
+    padding: var(--space-xs) 0;
+}
+
+/* INDICATORE LINK: Linea sottostante animata */
+.footer-section ul li a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-gradient);
+    transition: all var(--transition-normal);
+}
+
+/* HOVER LINK FOOTER: Effetti coordinati */
+.footer-section ul li a:hover {
+    color: #ffffff;
+    transform: translateX(5px); /* Movimento laterale sottile */
+}
+
+.footer-section ul li a:hover::before {
+    width: 80%; /* Espansione indicatore */
+}
+
+/*===============================================================================
+   FOOTER BOTTOM
+   
+   Sezione copyright e informazioni legali
+===============================================================================*/
+
+.footer-bottom {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-bottom p {
+    color: var(--gray-400);
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+/*===============================================================================
+   DESIGN RESPONSIVO
+   
+   Breakpoint e adattamenti per dispositivi mobili
+===============================================================================*/
+
+@media (max-width: 768px) {
+    /* NAVBAR MOBILE: Layout verticale */
+    .navbar {
+        flex-direction: column;
+        padding: var(--space-md);
+        gap: var(--space-md);
+        /* BACKGROUND PIÙ OPACO: Migliore leggibilità mobile */
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.98) 0%, rgba(118, 75, 162, 0.98) 100%);
+    }
+    
+    /* ELEMENTI NASCOSTI: Menu collassato di default */
+    .nav-links,
+    .auth-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: var(--space-sm);
+        
+        /* CONTAINER MOBILE: Background distintivo */
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-lg);
+        padding: var(--space-md);
+        backdrop-filter: blur(10px);
+    }
+    
+    /* SEARCH BAR MOBILE: Full width */
+    .search-bar {
+        width: 100%;
+    }
+    
+    .search-bar input {
+        min-width: 0; /* Rimuove larghezza minima */
+        width: 100%;
+    }
+    
+    /* MENU ICON MOBILE: Visibile e posizionato */
+    .menu-icon {
+        display: block;
+        position: absolute;
+        right: var(--space-md);
+        top: var(--space-md);
+    }
+    
+    /* NAVBAR ESPANSA: Mostra elementi quando responsive class attiva */
+    .navbar.responsive .nav-links,
+    .navbar.responsive .auth-links {
+        display: flex;
+    }
+    
+    /* FOOTER MOBILE: Layout semplificato */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+        text-align: center;
+    }
+    
+    .footer {
+        padding: var(--space-2xl) var(--space-md);
+    }
+}
+
+@media (max-width: 480px) {
+    /* EXTRA SMALL SCREENS: Riduzioni ulteriori */
+    .navbar {
+        padding: var(--space-sm);
+    }
+    
+    .search-bar input {
+        min-width: 200px;
+        font-size: 0.875rem;
+    }
+    
+    .footer-section h3 {
+        font-size: 1.25rem;
+    }
+    
+    .footer-section ul li a {
+        font-size: 0.875rem;
+    }
+}
+
+/*===============================================================================
+   CLASSI UTILITY
+   
+   Classi helper per applicazione rapida stili
+===============================================================================*/
+
+/* EFFETTO VETRO: Classe riutilizzabile */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* TESTO GRADIENTE: Classe per titoli speciali */
+.text-gradient {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ANIMAZIONE FADE IN: Ingresso fluido */
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* FOCUS ACCESSIBILITÀ: Stati focus per accessibilità */
+.navbar input:focus-visible,
+.navbar button:focus-visible,
+.navbar a:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+}
